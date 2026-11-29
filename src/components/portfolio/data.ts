@@ -25,7 +25,7 @@ export const PROFILE = {
   githubUser: 'aswin-c123',
   linkedin: 'https://www.linkedin.com/in/aswin-c-bb0b04320',
   resumeSummary:
-    'Computer Science graduate (2026) with strong foundations in data structures, algorithms and object-oriented design. Solved 300+ LeetCode problems and built scalable REST APIs, RAG pipelines and LLM-integrated full-stack applications in Python — experienced across the full software development lifecycle, from design and coding to deployment and debugging.',
+    'Computer Science graduate (2026) with strong foundations in data structures, algorithms and object-oriented design. Solved 300+ LeetCode problems and built scalable REST APIs, RAG pipelines and LLM-integrated full-stack applications in Python and Golang — experienced across the full software development lifecycle, from design and coding to deployment and debugging.',
   stats: [
     { value: 300, suffix: '+', label: 'LeetCode problems solved' },
     { value: 80, suffix: '%', label: 'Faster retrieval with RAG' },
@@ -101,7 +101,7 @@ export const SKILL_GRID = [
   {
     category: 'Backend / APIs',
     symbol: '</>',
-    items: ['FastAPI', 'REST API Design', 'Express.js', 'Django & DRF'],
+    items: ['FastAPI', 'REST API Design', 'Express.js', 'Django & DRF', 'Golang'],
   },
   {
     category: 'Frontend',
@@ -116,7 +116,7 @@ export const SKILL_GRID = [
   {
     category: 'AI / ML',
     symbol: '◇',
-    items: ['Scikit-Learn', 'TensorFlow', 'NLP', 'Generative AI', 'RAG', 'OpenAI / Ollama / Whisper', 'IBM watsonX'],
+    items: ['Scikit-Learn', 'TensorFlow', 'NLP', 'Generative AI', 'RAG', 'OpenAI / Ollama / Whisper', ],
   },
   {
     category: 'Tooling',

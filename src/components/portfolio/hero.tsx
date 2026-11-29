@@ -118,7 +118,7 @@ export function Hero({ active, onExplore, onContact }: HeroProps) {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#d9ff3f] opacity-60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-[#d9ff3f]" />
             </span>
-            Open to work — GCC & Remote
+            Open to work — Onsite & Remote
           </span>
           <span>{PROFILE.location}</span>
         </div>

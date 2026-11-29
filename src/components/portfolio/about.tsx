@@ -125,13 +125,6 @@ export function About() {
             <p className="mt-1 text-sm text-[#8f8f8a]">English (Fluent) · Malayalam (Native)</p>
             <p className="mt-2 font-mono text-xs text-[#d9ff3f]">Open to relocation</p>
           </div>
-          <div className="shine-card rounded-2xl border border-white/10 bg-[#111113] p-6 transition-colors duration-300 hover:border-[#d9ff3f]/30">
-            <p className="font-mono text-xs uppercase tracking-widest text-[#8f8f8a]">Beyond code</p>
-            <h3 className="mt-3 font-display text-lg font-semibold text-[#f2f2ee]">3 years of leadership</h3>
-            <p className="mt-1 text-sm text-[#8f8f8a]">
-              Led volunteer teams for Sattva (college art fest) — planning, logistics, mentoring.
-            </p>
-          </div>
         </div>
       </div>
     </section>
