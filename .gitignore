@@ -55,3 +55,4 @@ server.log
 # design mocks and lint output
 /mock/
 /.hallmark/
+/undefined-*.png
