@@ -72,9 +72,38 @@ export const HIGHLIGHTS = [
 ];
 
 export const JOBS = [
-  { company: 'ioNob Innovations', role: 'Software testing intern, AI features', when: 'Oct 2026 to now' },
-  { company: 'Luminar Technolab', role: 'Web development intern', when: 'May to Jun 2025' },
-  { company: 'IBM CSRBOX', role: 'AI intern, watsonX chatbot', when: 'Aug 2024' },
+  {
+    company: 'ioNob Innovations', role: 'Software testing intern, AI features', when: 'Oct 2026 to now', where: 'Kozhikode, Kerala',
+    points: [
+      'Test AI and LLM features with cases for output accuracy, relevance and edge cases, logging defects with reproducible prompts and inputs.',
+      'Write Python scripts that validate backend and model API endpoints across builds: response format, latency and error handling.',
+      'Work with developers to find failure patterns, verify fixes and improve reliability in an Agile team.',
+    ],
+  },
+  {
+    company: 'Luminar Technolab', role: 'Web development intern', when: 'May to Jun 2025', where: 'Kochi, Kerala',
+    points: [
+      'Designed and built REST APIs and order transaction flows for an e-commerce platform in Python, Django and Django REST Framework.',
+      'Connected MySQL to the backend services, and deployed and debugged production web apps.',
+      'Explored load balancing with Nginx, HAProxy and round-robin, concurrency with Nameko and green threads, and Docker.',
+    ],
+  },
+  {
+    company: 'IBM CSRBOX', role: 'AI intern, watsonX chatbot', when: 'Aug 2024', where: 'Remote',
+    points: [
+      'Led a student team building a real-time enterprise query chatbot on IBM watsonX.',
+      'Added NLP sentiment analysis to adapt replies, and stored chat history and session logs in a database.',
+    ],
+  },
+];
+
+export const SKILLS: { group: string; items: string[] }[] = [
+  { group: 'Languages', items: ['Python', 'Go', 'TypeScript', 'JavaScript', 'SQL'] },
+  { group: 'Backend', items: ['FastAPI', 'Django', 'Express', 'REST APIs', 'Gin'] },
+  { group: 'AI and ML', items: ['RAG', 'LLM agents', 'Ollama', 'Whisper', 'scikit-learn', 'TensorFlow'] },
+  { group: 'Frontend', items: ['React', 'Next.js', 'Redux', 'Tailwind', 'GSAP'] },
+  { group: 'Data', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Supabase'] },
+  { group: 'Tooling', items: ['Git', 'Docker', 'Nginx', 'HAProxy', 'Linux'] },
 ];
 
 // Every project on GitHub (forks, the profile README and this site left out), newest first.

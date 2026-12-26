@@ -401,6 +401,24 @@ export function Motion() {
 
       /* 7 · record */
       gsap.from('.job', { x: 80, opacity: 0, stagger: 0.12, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: '.jobs', start: 'top 80%', once: true } });
+      // a role opens: its points slide in, and everything below re-measures
+      document.querySelectorAll<HTMLDetailsElement>('.job details').forEach((d) => {
+        on(d, 'toggle', () => {
+          if (d.open) {
+            gsap.fromTo(d.querySelectorAll('.job__body p, .job__body li'), { y: 18, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.07, duration: 0.6, ease: 'expo.out' });
+          }
+          ScrollTrigger.refresh();
+        });
+      });
+
+      /* skills: groups rise, chips pop in */
+      document.querySelectorAll<HTMLElement>('.skills__group').forEach((grp, i) => {
+        gsap.timeline({ scrollTrigger: { trigger: '.skills__grid', start: 'top 80%', once: true }, delay: i * 0.08 })
+          .from(grp, { y: 40, opacity: 0, duration: 0.8, ease: 'expo.out' })
+          .from(grp.querySelectorAll('li'), { scale: 0.4, opacity: 0, stagger: 0.04, duration: 0.5, ease: 'back.out(2)' }, 0.2);
+      });
+      gsap.from(split(document.querySelector<HTMLElement>('#skills-head')), { yPercent: 100, opacity: 0, stagger: 0.025, duration: 0.8, ease: 'expo.out', scrollTrigger: { trigger: '.skills', start: 'top 80%', once: true } });
+
       gsap.from('.highlights li', { y: 30, opacity: 0, stagger: 0.1, duration: 0.8, ease: 'expo.out', scrollTrigger: { trigger: '.highlights', start: 'top 85%', once: true } });
 
       /* 8 · contact: the email ripples on hover, the name rises out of the floor */
@@ -459,7 +477,7 @@ export function Motion() {
           if (!shown) { shown = true; gsap.to(cursor, { scale: 0.16, duration: 0.3 }); }
         });
         on(document, 'pointerover', (e: PointerEvent) => {
-          const t = (e.target as HTMLElement).closest<HTMLElement>('[data-cursor], .round, a, button, .row, .card, .polaroid');
+          const t = (e.target as HTMLElement).closest<HTMLElement>('[data-cursor], .round, a, button, summary, .row, .card, .polaroid, .skills li');
           let scale = 0.16;
           const text = t?.dataset.cursor ?? '';
           if (text) scale = 1;

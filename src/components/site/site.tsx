@@ -1,4 +1,4 @@
-import { ALL, CASES, HIGHLIGHTS, JOBS, MORE, PROFILE } from './data';
+import { ALL, CASES, HIGHLIGHTS, JOBS, MORE, PROFILE, SKILLS } from './data';
 import { HireReadyDiagram, SupportDiagram } from './diagrams';
 import { Motion } from './motion';
 
@@ -35,6 +35,7 @@ export function Site() {
             <li><a href="#work"><Dots />Work</a></li>
             <li><a href="#all"><Dots />Projects</a></li>
             <li><a href="#about"><Dots />About</a></li>
+            <li><a href="#skills"><Dots />Skills</a></li>
             <li><a href="#contact"><Dots />Contact</a></li>
             <li><a className="nav__cta" href={PROFILE.github}><Dots />GitHub</a></li>
           </ul>
@@ -175,13 +176,38 @@ export function Site() {
             <h2 id="record-head">Where I’ve worked</h2>
             <ul className="jobs">
               {JOBS.map((j) => (
-                <li className="job" key={j.company}><div><strong>{j.company}</strong><span>{j.role}</span></div><time>{j.when}</time></li>
+                <li className="job" key={j.company}>
+                  <details>
+                    <summary>
+                      <div><strong>{j.company}</strong><span>{j.role}</span></div>
+                      <time>{j.when}</time>
+                      <i className="job__toggle" aria-hidden="true" />
+                    </summary>
+                    <div className="job__body">
+                      <p>{j.where}</p>
+                      <ul>{j.points.map((pt) => <li key={pt}>{pt}</li>)}</ul>
+                    </div>
+                  </details>
+                </li>
               ))}
             </ul>
           </div>
         </section>
 
-        {/* 8 · contact */}
+        {/* 8 · skills */}
+        <section className="skills container" id="skills" aria-labelledby="skills-head">
+          <h2 id="skills-head">What I work with</h2>
+          <dl className="skills__grid">
+            {SKILLS.map((g) => (
+              <div className="skills__group" key={g.group}>
+                <dt>{g.group}</dt>
+                <dd><ul>{g.items.map((it) => <li key={it}>{it}</li>)}</ul></dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        {/* 9 · contact */}
         <section className="contact field" id="contact" aria-labelledby="contact-head">
           <div className="container">
             <h2 id="contact-head">Hiring for AI or backend?</h2>
