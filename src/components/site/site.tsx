@@ -1,0 +1,178 @@
+import { ALL, CASES, HIGHLIGHTS, JOBS, MORE, PROFILE } from './data';
+import { HireReadyDiagram, SupportDiagram } from './diagrams';
+import { Motion } from './motion';
+
+const Dots = () => <i className="dots" aria-hidden="true" />;
+
+export function Site() {
+  return (
+    <>
+      <a className="skip" href="#main">skip to content</a>
+
+      <header className="nav" id="nav">
+        <a className="mark" href="#top" aria-label="Aswin C, back to top">ac</a>
+        <nav aria-label="Sections">
+          <ul className="nav__links">
+            <li><a href="#work"><Dots />Work</a></li>
+            <li><a href="#all"><Dots />Projects</a></li>
+            <li><a href="#about"><Dots />About</a></li>
+            <li><a href="#contact"><Dots />Contact</a></li>
+            <li><a className="nav__cta" href={PROFILE.github}><Dots />GitHub</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main id="main">
+        {/* 1 · the name in a selection frame */}
+        <section className="hero field" id="top" aria-labelledby="hero-head">
+          <div className="hero__guides" aria-hidden="true">
+            <i className="v1" /><i className="v2" /><i className="h1" /><i className="h2" />
+            <span className="crop crop--tl" /><span className="crop crop--tr" /><span className="crop crop--bl" /><span className="crop crop--br" />
+            <span className="handle handle--a" /><span className="handle handle--b" /><span className="handle handle--c" /><span className="handle handle--d" />
+          </div>
+          <a className="hero__hello" href={`mailto:${PROFILE.email}`}>Say hello</a>
+          <div className="hero__name"><h1 id="hero-head" className="split">{PROFILE.name}</h1></div>
+          <div className="hero__foot">
+            <p className="lead">{PROFILE.role}</p>
+            <div className="hero__actions">
+              <a className="btn btn--solid" href={`mailto:${PROFILE.email}`}>Email me</a>
+              <a className="btn btn--line" href="#work">See the work</a>
+            </div>
+          </div>
+        </section>
+
+        {/* 2 · the burst: squares converge into one, which grows until the page turns white */}
+        <div className="burst field" id="burst" aria-hidden="true"><div className="burst__stage"><canvas /></div></div>
+
+        {/* 3 · two cases */}
+        {CASES.map((c, i) => (
+          <section className="case container" id={i === 0 ? 'work' : undefined} aria-labelledby={c.id} key={c.id}>
+            {i === 0 && <h2>Two systems I’m proud of</h2>}
+            <ul className="tags">{c.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+            <div className="case__stage">
+              <div className="case__about">
+                <p>{c.summary}</p>
+                <dl className="case__facts">
+                  {c.facts.map((f) => (
+                    <div key={f.label}><dt data-count={f.count}>{f.value}</dt><dd>{f.label}</dd></div>
+                  ))}
+                </dl>
+              </div>
+              <div className="case__visual">
+                <div className="orbit" aria-hidden="true" />
+                <figure className={i % 2 ? 'card card--alt' : 'card'}>
+                  {c.diagram === 'hireready' ? <HireReadyDiagram label={c.diagramLabel} /> : <SupportDiagram label={c.diagramLabel} />}
+                  <figcaption>{c.caption}</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div className="case__title">
+              <h3 id={c.id} className="split">{c.title}</h3>
+              <a className="round" href={c.repo}>View code</a>
+            </div>
+          </section>
+        ))}
+
+        {/* 4 · more work, fanned */}
+        <section className="more container" id="more" aria-labelledby="more-head">
+          <div className="more__head">
+            <h2 id="more-head">More things I built</h2>
+            <p>Three of these are live.</p>
+          </div>
+          <div className="fan">
+            {MORE.map((m) => (
+              <figure className="tile" key={m.title}>
+                <a href={m.href}>
+                  <span className="sticker">{m.sticker}</span>
+                  {m.image ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={m.image} alt={m.alt} loading="lazy" width={1440} height={900} />
+                  ) : (
+                    <span className="tile__type"><strong>{m.title}</strong><span>{m.blurb}</span></span>
+                  )}
+                </a>
+                <figcaption>{m.title}<span>{m.sub}</span></figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+
+        {/* 5 · every project */}
+        <section className="index container" id="all" aria-labelledby="all-head">
+          <div className="index__head">
+            <h2 id="all-head">All projects</h2>
+            <p>{ALL.length} projects, newest first.</p>
+          </div>
+          <ul className="rows">
+            {ALL.map((p) => (
+              <li className="row" key={p.name}>
+                <h3>{p.name}</h3>
+                <p>{p.what}</p>
+                <span>{p.year}</span>
+                <div className="row__links">
+                  {p.live && <a href={p.live}>Live</a>}
+                  {p.code ? <a href={p.code}>Code</a> : <span>Private</span>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* 6 · about, on the field */}
+        <section className="about field" id="about" aria-labelledby="about-head">
+          <div className="container about__grid">
+            <div>
+              <h2 id="about-head" className="split">Hello, I’m Aswin C.</h2>
+              <p className="about__role">{PROFILE.role}</p>
+              <div className="about__line"><span>{PROFILE.line}</span><strong>{PROFILE.location}</strong></div>
+            </div>
+            <figure className="polaroid">
+              <div className="portrait-frame">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/aswin-portrait.jpg" alt="Portrait of Aswin C" loading="lazy" />
+              </div>
+            </figure>
+          </div>
+        </section>
+
+        {/* 7 · record */}
+        <section className="record container" aria-labelledby="record-head">
+          <div>
+            <p className="big" data-count="300" data-suffix="+">300+</p>
+            <p>LeetCode problems solved</p>
+            <div className="highlights">
+              <h3>Highlights</h3>
+              <ul>
+                {HIGHLIGHTS.map((h) => <li key={h.title}><strong>{h.title}</strong><p>{h.line}</p></li>)}
+              </ul>
+            </div>
+          </div>
+          <div>
+            <h2 id="record-head">Where I’ve worked</h2>
+            <ul className="jobs">
+              {JOBS.map((j) => (
+                <li className="job" key={j.company}><div><strong>{j.company}</strong><span>{j.role}</span></div><time>{j.when}</time></li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* 8 · contact */}
+        <section className="contact field" id="contact" aria-labelledby="contact-head">
+          <div className="container">
+            <h2 id="contact-head">Hiring for AI or backend?</h2>
+            <a className="contact__email" href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
+            <div className="contact__row">
+              <a className="btn btn--solid" href={PROFILE.phoneHref}>{PROFILE.phone}</a>
+              <a className="btn btn--line" href={PROFILE.github}>GitHub</a>
+              <a className="btn btn--line" href={PROFILE.linkedin}>LinkedIn</a>
+            </div>
+            <div className="contact__foot"><span>Aswin C, Kochi</span><span>Onsite or remote</span></div>
+          </div>
+        </section>
+      </main>
+
+      <Motion />
+    </>
+  );
+}
