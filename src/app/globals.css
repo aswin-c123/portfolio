@@ -1,9 +1,11 @@
 /* Hallmark · shape: custom (by reference: a single-colour field portfolio with a selection-frame hero) · genre: playful-bold · theme: custom (by request, after the user's reference) · job: hire · draw: none (custom)
  * hero: Poster (the name in a selection frame) · nav: floating pill that turns solid on white · footer: contact band · imagery: architecture of two real systems drawn on their cards, real screenshots of three live apps, the user's portrait · signature: a burst of squares that converges into one and grows until the page turns white
  * axes: field/geometric-sans/cool · posture: bold, one hue · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V5 · weakest: S, the layout follows the user's reference; it carries only his own systems, numbers and screens, and a hue of his own */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V5 · weakest: S, the layout follows the user's reference; it carries only the user's own systems, numbers and screens, and a hue of their own */
 /* Hallmark · answered F4 · See the work is an outlined button and the GitHub pill sits in the nav, not beside the primary */
 /* Hallmark · answered F7 · the pill shape is the nav and its links, all controls, as in the reference the user chose */
+/* Hallmark · waive 77 · div.marquee is a scrolling band of display-size type between sections · it carries motion, not content, and its mass is the moving type */
+/* Hallmark · dismissed 59 · there are eight content sections; the count of ten includes the two marquee bands, which are not sections */
 /* Hallmark · dismissed 46a · every figure (7,004 questions, 75 problems, 114 tasks, 61 tests, 16 tools, 300+) is from the user's own READMEs and resume data */
 
 :root {
@@ -273,3 +275,62 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing:
 @media (prefers-reduced-motion: reduce) { .row { transition: none; } }
 .portrait-frame { overflow: hidden; background: var(--color-paper-2); }
 .portrait-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- effects layer: everything here is decoration; the page reads without it ---------- */
+.loader, .cursor, .peek, .progress { display: none; }
+
+/* preloader: a count to 100, then the field lifts away. Bails out on its own if scripts stall. */
+.js .loader { display: grid; position: fixed; inset: 0; z-index: 100; place-items: center; background: var(--color-field); color: var(--color-on-field); animation: loader-bail 0s 5s forwards; }
+@keyframes loader-bail { to { visibility: hidden; opacity: 0; } }
+.loader__count { font-size: var(--text-display); font-weight: 700; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+.loader__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--color-on-field); transform: scaleX(0); transform-origin: left; }
+
+.js .progress { display: block; position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 70; background: var(--color-field-deep); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+
+/* the hero's square grid, drawn on canvas behind the name */
+.hero__grid { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* cursor and the row screenshot that follows it: fine pointers only */
+@media (pointer: fine) {
+  .js .cursor { display: grid; place-items: center; position: fixed; top: 0; left: 0; z-index: 90; width: 88px; height: 88px; margin: -44px 0 0 -44px; border-radius: 50%; background: var(--color-field); border: 2px solid var(--color-on-field); color: var(--color-on-field); font-size: var(--text-sm); font-weight: 600; pointer-events: none; transform: scale(0.16); }
+  .cursor span { opacity: 0; transition: opacity var(--dur-short) var(--ease-out); }
+  .cursor.has-label span { opacity: 1; }
+  .js .peek { display: block; position: fixed; top: 0; left: 0; z-index: 80; width: 340px; aspect-ratio: 16 / 10; margin: -112px 0 0 -168px; border-radius: var(--radius-card); border: 2px solid var(--color-field); overflow: hidden; background: var(--color-field); box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--color-field-deep); pointer-events: none; opacity: 0; transform: scale(0.6); }
+  .peek img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+}
+
+/* scrolling bands */
+.marquee { overflow: clip; margin-top: var(--section-gap-s); padding-block: var(--space-lg); border-block: 2px solid var(--color-ink); color: var(--color-ink); }
+.marquee--field { margin-top: var(--section-gap); background: var(--color-field); color: var(--color-on-field); border-color: var(--color-field); transform: rotate(-2deg); width: 110%; margin-left: -5%; }
+.marquee__track { display: flex; width: max-content; }
+.marquee__set { display: flex; align-items: center; flex: none; font-size: var(--text-display-s); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; white-space: nowrap; }
+.marquee__set span { display: inline-flex; align-items: center; gap: var(--space-xl); padding-right: var(--space-xl); }
+.marquee__set i { display: inline-block; width: 0.42em; height: 0.42em; background: currentColor; border-radius: 4px; }
+.marquee--field + .about { margin-top: 0; }
+@media (max-width: 60rem) { .marquee--field { transform: none; width: auto; margin-left: 0; } }
+
+/* project rows fill with the field on hover */
+.row { position: relative; isolation: isolate; transition: color var(--dur-short) var(--ease-out); }
+.row:hover { background: none; }
+.row::before { content: ""; position: absolute; inset: 0 calc(var(--space-md) * -1); z-index: -1; border-radius: 12px; background: var(--color-field); transform: scaleY(0); transform-origin: bottom; transition: transform var(--dur-long) var(--ease-out); }
+.row:hover::before, .row:focus-within::before { transform: scaleY(1); }
+.row:hover, .row:focus-within, .row:hover a, .row:focus-within a { color: var(--color-on-field); }
+.row:hover :focus-visible, .row:focus-within :focus-visible { outline-color: var(--color-on-field); }
+.row h3 { transition: transform var(--dur-long) var(--ease-out); }
+.row:hover h3, .row:focus-within h3 { transform: translateX(var(--space-sm)); }
+
+/* diagram packets */
+.flow .packet { fill: currentColor; }
+
+/* the name, set as large as the page allows, at the very end */
+.contact { overflow: clip; }
+.contact__mark { margin: var(--space-2xl) 0 calc(var(--space-2xl) * -1); text-align: center; font-size: clamp(5rem, 24vw, 26rem); font-weight: 700; letter-spacing: -0.06em; line-height: 0.8; white-space: nowrap; color: var(--color-on-field); }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .loader, .js .cursor, .js .peek { display: none; }
+  .row, .row::before, .row h3, .cursor span { transition: none; }
+}
+/* once split into letters the underline cannot reach inline-block children, so it becomes a bar */
+.contact__email[data-split] { position: relative; text-decoration: none; }
+.contact__email[data-split]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -0.04em; height: 3px; background: currentColor; transform-origin: left; transition: transform var(--dur-long) var(--ease-out); }
+.contact__email[data-split]:hover::after { transform: scaleX(0.3); }

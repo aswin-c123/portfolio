@@ -4,10 +4,29 @@ import { Motion } from './motion';
 
 const Dots = () => <i className="dots" aria-hidden="true" />;
 
+// a scrolling band; the second copy only exists to make the loop seamless
+function Marquee({ items, field }: { items: string[]; field?: boolean }) {
+  const set = (hidden: boolean) => (
+    <div className="marquee__set" aria-hidden={hidden || undefined}>
+      {items.map((t) => <span key={t}>{t}<i /></span>)}
+    </div>
+  );
+  return (
+    <div className={field ? 'marquee marquee--field' : 'marquee'} role="presentation">
+      <div className="marquee__track">{set(false)}{set(true)}</div>
+    </div>
+  );
+}
+
 export function Site() {
   return (
     <>
       <a className="skip" href="#main">skip to content</a>
+      <div className="loader" aria-hidden="true"><span className="loader__count">0</span><i className="loader__bar" /></div>
+      <i className="progress" aria-hidden="true" />
+      <div className="cursor" aria-hidden="true"><span /></div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <div className="peek" aria-hidden="true"><img alt="" /></div>
 
       <header className="nav" id="nav">
         <a className="mark" href="#top" aria-label="Aswin C, back to top">ac</a>
@@ -25,6 +44,7 @@ export function Site() {
       <main id="main">
         {/* 1 · the name in a selection frame */}
         <section className="hero field" id="top" aria-labelledby="hero-head">
+          <canvas className="hero__grid" aria-hidden="true" />
           <div className="hero__guides" aria-hidden="true">
             <i className="v1" /><i className="v2" /><i className="h1" /><i className="h2" />
             <span className="crop crop--tl" /><span className="crop crop--tr" /><span className="crop crop--bl" /><span className="crop crop--br" />
@@ -73,6 +93,8 @@ export function Site() {
           </section>
         ))}
 
+        <Marquee items={['RAG pipelines', 'AI agents', 'Evals', 'LLM ops', 'Go', 'FastAPI']} />
+
         {/* 4 · more work, fanned */}
         <section className="more container" id="more" aria-labelledby="more-head">
           <div className="more__head">
@@ -82,7 +104,7 @@ export function Site() {
           <div className="fan">
             {MORE.map((m) => (
               <figure className="tile" key={m.title}>
-                <a href={m.href}>
+                <a href={m.href} data-cursor="View">
                   <span className="sticker">{m.sticker}</span>
                   {m.image ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -105,7 +127,7 @@ export function Site() {
           </div>
           <ul className="rows">
             {ALL.map((p) => (
-              <li className="row" key={p.name}>
+              <li className="row" key={p.name} data-shot={p.shot}>
                 <h3>{p.name}</h3>
                 <p>{p.what}</p>
                 <span>{p.year}</span>
@@ -117,6 +139,8 @@ export function Site() {
             ))}
           </ul>
         </section>
+
+        <Marquee items={['Open to work', 'Kochi, India', 'Onsite or remote']} field />
 
         {/* 6 · about, on the field */}
         <section className="about field" id="about" aria-labelledby="about-head">
@@ -169,6 +193,7 @@ export function Site() {
             </div>
             <div className="contact__foot"><span>Aswin C, Kochi</span><span>Onsite or remote</span></div>
           </div>
+          <p className="contact__mark" aria-hidden="true">Aswin C</p>
         </section>
       </main>
 

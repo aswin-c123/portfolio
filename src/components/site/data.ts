@@ -78,7 +78,7 @@ export const JOBS = [
 ];
 
 // Every project on GitHub (forks, the profile README and this site left out), newest first.
-export const ALL: { name: string; what: string; stack: string; year: string; code?: string; live?: string }[] = [
+export const ALL: { name: string; what: string; stack: string; year: string; code?: string; live?: string; shot?: string }[] = [
   { name: 'Night Shift', what: 'Overnight agents that fix flaky tests', stack: 'Node, Gemini', year: '2026', code: 'https://github.com/aswin-c123/night-shift-flaky-hunter' },
   { name: 'Support Agent Evals', what: 'Agent, evals, LLM ops and routing', stack: 'Python, FastAPI, vLLM', year: '2026', code: 'https://github.com/aswin-c123/support-agent-evals' },
   { name: 'HireReady', what: 'Placement prep on a local LLM', stack: 'Go, Next.js, Ollama', year: '2026', code: 'https://github.com/aswin-c123/HIREREADY' },
@@ -86,12 +86,12 @@ export const ALL: { name: string; what: string; stack: string; year: string; cod
   { name: 'NeetCode Submissions', what: 'My solved problems, in Python', stack: 'Python', year: '2026', code: 'https://github.com/aswin-c123/neetcode-submissions' },
   { name: 'AI Plays Snake', what: 'An agent that teaches itself Snake', stack: 'Python, Pygame, RL', year: '2026', code: 'https://github.com/aswin-c123/Training-AI-to-Play-SNAKE-PYGAME' },
   { name: 'Recommendation Engine', what: 'Candidates, scoring and ranking', stack: 'Python, ML', year: '2026', code: 'https://github.com/aswin-c123/POC-49-Recommendation-Engine-Sandbox-Aswin' },
-  { name: 'RealRails EV Map', what: 'Charging stations on a live map', stack: 'Next.js, FastAPI', year: '2026', code: 'https://github.com/aswin-c123/realrails-ev-map', live: 'https://realrails-ev-map.vercel.app' },
+  { name: 'RealRails EV Map', what: 'Charging stations on a live map', stack: 'Next.js, FastAPI', year: '2026', code: 'https://github.com/aswin-c123/realrails-ev-map', live: 'https://realrails-ev-map.vercel.app', shot: '/screens/realrails.png' },
   { name: 'InterviewPrep', what: 'Mock interviews on Whisper and Ollama', stack: 'React, FastAPI', year: '2026', code: 'https://github.com/aswin-c123/INTERVIEWPREP' },
   { name: 'Food Dodger', what: 'An arcade game for desktop and phone', stack: 'JavaScript', year: '2026', code: 'https://github.com/aswin-c123/FOOD-DODGER-Game-', live: 'https://food-dodger-game-fsiq.vercel.app/' },
-  { name: 'FinanceHub', what: 'A dashboard for spending patterns', stack: 'React, TypeScript', year: '2026', code: 'https://github.com/aswin-c123/FinanceHub', live: 'https://finance-hub-green.vercel.app' },
+  { name: 'FinanceHub', what: 'A dashboard for spending patterns', stack: 'React, TypeScript', year: '2026', code: 'https://github.com/aswin-c123/FinanceHub', live: 'https://finance-hub-green.vercel.app', shot: '/screens/financehub.png' },
   { name: 'GSAP Animations', what: 'A scroll-animated site, built to learn GSAP', stack: 'React, GSAP', year: '2026', code: 'https://github.com/aswin-c123/GSAP-Animations-website', live: 'https://gsap-animations-website.vercel.app' },
-  { name: 'SpecForge', what: 'AI PC build recommender', stack: 'TypeScript', year: '2025', code: 'https://github.com/aswin-c123/-SpecForge', live: 'https://spec-forge-woad.vercel.app' },
+  { name: 'SpecForge', what: 'AI PC build recommender', stack: 'TypeScript', year: '2025', code: 'https://github.com/aswin-c123/-SpecForge', live: 'https://spec-forge-woad.vercel.app', shot: '/screens/specforge.png' },
   { name: 'Spam Detector', what: 'Spam or ham, by trained classifier', stack: 'Python, scikit-learn', year: '2025', code: 'https://github.com/aswin-c123/spam-detector-app' },
   { name: 'Docu-Copilot', what: 'RAG over long documents, with citations', stack: 'FastAPI, OpenAI', year: '' },
 ];
