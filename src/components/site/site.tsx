@@ -94,7 +94,7 @@ export function Site() {
             <div className="case__title">
               <h3 id={c.id} className="split">{c.title}</h3>
               <div className="case__links">
-                {c.live && <a className="round" href={c.live}>Live demo</a>}
+                {c.live && <a className="round" href={c.live}>Live app</a>}
                 <a className="round" href={c.repo}>View code</a>
               </div>
             </div>

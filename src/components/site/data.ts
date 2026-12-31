@@ -37,7 +37,7 @@ export const CASES: {
       { value: '0', label: 'GitHub write access for the agent' },
     ],
     repo: 'https://github.com/aswin-c123/issue-pilot',
-    live: 'https://issue-pilot-c123-demo.vercel.app',
+    live: 'https://issue-pilot-six.vercel.app',
     caption: 'The agent only reads the code. A person reviews and merges.',
     diagram: 'issuepilot',
     diagramLabel:
@@ -126,7 +126,7 @@ export const SKILLS: { group: string; items: string[] }[] = [
 
 // Every project on GitHub (forks, the profile README and this site left out), newest first.
 export const ALL: { name: string; what: string; stack: string; year: string; code?: string; live?: string; shot?: string }[] = [
-  { name: 'IssuePilot', what: 'An AI agent that turns issues into pull requests', stack: 'Go, Next.js, Claude', year: '2026', code: 'https://github.com/aswin-c123/issue-pilot', live: 'https://issue-pilot-c123-demo.vercel.app', shot: '/screens/issuepilot.png' },
+  { name: 'IssuePilot', what: 'An AI agent that turns issues into pull requests', stack: 'Go, Next.js, Claude', year: '2026', code: 'https://github.com/aswin-c123/issue-pilot', live: 'https://issue-pilot-six.vercel.app', shot: '/screens/issuepilot.png' },
   { name: 'Night Shift', what: 'Overnight agents that fix flaky tests', stack: 'Node, Gemini', year: '2026', code: 'https://github.com/aswin-c123/night-shift-flaky-hunter' },
   { name: 'Support Agent Evals', what: 'Agent, evals, LLM ops and routing', stack: 'Python, FastAPI, vLLM', year: '2026', code: 'https://github.com/aswin-c123/support-agent-evals' },
   { name: 'HireReady', what: 'Placement prep on a local LLM', stack: 'Go, Next.js, Ollama', year: '2026', code: 'https://github.com/aswin-c123/HIREREADY' },
