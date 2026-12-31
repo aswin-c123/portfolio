@@ -1,4 +1,4 @@
-// The two architectures, drawn from each project's README.
+// The three architectures, drawn from each project's README.
 
 function Node({ x, y, w = 120, title, sub, hot, ty }: { x: number; y: number; w?: number; title: string; sub?: string; hot?: boolean; ty?: number }) {
   return (
@@ -17,6 +17,26 @@ function Node({ x, y, w = 120, title, sub, hot, ty }: { x: number; y: number; w?
 }
 
 const E = ({ d, hot }: { d: string; hot?: boolean }) => <path className={hot ? 'edge edge--hot' : 'edge'} d={d} />;
+
+export function IssuePilotDiagram({ label }: { label: string }) {
+  return (
+    <svg className="flow" viewBox="0 0 700 380" role="img" aria-label={label}>
+      <E d="M130 68 H160 V190 H190" hot /><E d="M130 190 H190" />
+      <E d="M250 162 V96" /><E d="M310 190 H370" hot />
+      <E d="M250 218 V290" />
+      <E d="M490 190 H550" hot />
+      <E d="M430 218 V318 H550" hot />
+      <Node x={10} y={40} title="github" sub="issue webhook" />
+      <Node x={10} y={162} title="browser" sub="next.js" />
+      <Node x={190} y={162} title="server" sub="go" hot />
+      <Node x={190} y={40} title="postgres" sub="runs, costs" />
+      <Node x={190} y={290} title="redis" sub="queue" />
+      <Node x={370} y={162} title="workers" sub="check patch" hot />
+      <Node x={550} y={162} w={140} title="claude agent" sub="own sandbox" hot />
+      <Node x={550} y={290} w={140} title="pull request" sub="a person merges" hot />
+    </svg>
+  );
+}
 
 export function HireReadyDiagram({ label }: { label: string }) {
   return (

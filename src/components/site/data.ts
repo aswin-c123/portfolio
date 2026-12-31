@@ -21,10 +21,28 @@ export const CASES: {
   summary: string;
   facts: Fact[];
   repo: string;
+  live?: string;
   caption: string;
-  diagram: 'hireready' | 'support';
+  diagram: 'issuepilot' | 'hireready' | 'support';
   diagramLabel: string;
 }[] = [
+  {
+    id: 'issuepilot',
+    title: 'IssuePilot',
+    tags: ['2026', 'Go and Next.js', 'Claude agents', 'GitHub App'],
+    summary: 'An AI agent for GitHub issues: it checks the issue, writes a fix, runs the tests and hands back a patch that becomes a pull request.',
+    facts: [
+      { value: '3', count: 3, label: 'runs at once by default' },
+      { value: '23', count: 23, label: 'Go tests' },
+      { value: '0', label: 'GitHub write access for the agent' },
+    ],
+    repo: 'https://github.com/aswin-c123/issue-pilot',
+    live: 'https://issue-pilot-c123-demo.vercel.app',
+    caption: 'The agent only reads the code. A person reviews and merges.',
+    diagram: 'issuepilot',
+    diagramLabel:
+      'IssuePilot architecture diagram: the browser and GitHub webhooks reach one Go server, which keeps runs in Postgres and queues them in Redis; workers start a Claude agent in its own sandbox, check the patch it returns and open a pull request on GitHub for a person to merge.',
+  },
   {
     id: 'hireready',
     title: 'HireReady',
@@ -99,15 +117,16 @@ export const JOBS = [
 
 export const SKILLS: { group: string; items: string[] }[] = [
   { group: 'Languages', items: ['Python', 'Go', 'TypeScript', 'JavaScript', 'SQL'] },
-  { group: 'Backend', items: ['FastAPI', 'Django', 'Express', 'REST APIs', 'Gin'] },
-  { group: 'AI and ML', items: ['RAG', 'LLM agents', 'Ollama', 'Whisper', 'scikit-learn', 'TensorFlow'] },
+  { group: 'Backend', items: ['FastAPI', 'Django', 'Express', 'REST APIs', 'Gin', 'GitHub API', 'Webhooks', 'JWT'] },
+  { group: 'AI and ML', items: ['RAG', 'LLM agents', 'Claude Managed Agents', 'LLM evals', 'Model routing', 'LangGraph', 'LiteLLM', 'Gemini', 'vLLM', 'Ollama', 'Whisper', 'scikit-learn', 'TensorFlow'] },
   { group: 'Frontend', items: ['React', 'Next.js', 'Redux', 'Tailwind', 'GSAP'] },
-  { group: 'Data', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Supabase'] },
-  { group: 'Tooling', items: ['Git', 'Docker', 'Nginx', 'HAProxy', 'Linux'] },
+  { group: 'Data', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'SQLite', 'Supabase'] },
+  { group: 'Tooling', items: ['Git', 'Docker', 'GitHub Actions', 'Vercel', 'Caddy', 'Prometheus', 'Grafana', 'OpenTelemetry', 'pytest', 'Playwright', 'Nginx', 'HAProxy', 'Linux'] },
 ];
 
 // Every project on GitHub (forks, the profile README and this site left out), newest first.
 export const ALL: { name: string; what: string; stack: string; year: string; code?: string; live?: string; shot?: string }[] = [
+  { name: 'IssuePilot', what: 'An AI agent that turns issues into pull requests', stack: 'Go, Next.js, Claude', year: '2026', code: 'https://github.com/aswin-c123/issue-pilot', live: 'https://issue-pilot-c123-demo.vercel.app', shot: '/screens/issuepilot.png' },
   { name: 'Night Shift', what: 'Overnight agents that fix flaky tests', stack: 'Node, Gemini', year: '2026', code: 'https://github.com/aswin-c123/night-shift-flaky-hunter' },
   { name: 'Support Agent Evals', what: 'Agent, evals, LLM ops and routing', stack: 'Python, FastAPI, vLLM', year: '2026', code: 'https://github.com/aswin-c123/support-agent-evals' },
   { name: 'HireReady', what: 'Placement prep on a local LLM', stack: 'Go, Next.js, Ollama', year: '2026', code: 'https://github.com/aswin-c123/HIREREADY' },
