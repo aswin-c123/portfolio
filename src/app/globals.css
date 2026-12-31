@@ -1,5 +1,5 @@
 /* Hallmark · shape: custom (by reference: a single-colour field portfolio with a selection-frame hero) · genre: playful-bold · theme: custom (by request, after the user's reference) · job: hire · draw: none (custom)
- * hero: Poster (the name in a selection frame) · nav: floating pill that turns solid on white · footer: contact band · imagery: architecture of two real systems drawn on their cards, real screenshots of three live apps, the user's portrait · signature: a burst of squares that converges into one and grows until the page turns white
+ * hero: Poster (the name in a selection frame) · nav: floating pill that turns solid on white · footer: contact band · imagery: architecture of three real systems drawn on their cards, real screenshots of three live apps, the user's portrait · signature: a burst of squares that converges into one and grows until the page turns white
  * axes: field/geometric-sans/cool · posture: bold, one hue · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V5 · weakest: S, the layout follows the user's reference; it carries only the user's own systems, numbers and screens, and a hue of their own */
 /* Hallmark · answered F4 · See the work is an outlined button and the GitHub pill sits in the nav, not beside the primary */
@@ -174,6 +174,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing:
 .flow .node .sub { font-size: 12px; font-weight: 400; }
 .case__title { display: flex; align-items: end; justify-content: space-between; gap: var(--space-lg); }
 .case__title h3 { font-size: var(--text-case); line-height: 0.88; letter-spacing: -0.05em; overflow-wrap: break-word; min-width: 0; max-width: none; }
+.case__links { flex: none; display: flex; gap: var(--space-sm); }
 .round { flex: none; display: grid; place-items: center; width: 136px; height: 136px; border-radius: 50%; background: var(--color-ink); color: var(--color-paper); font-weight: 600; text-decoration: none; transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
 .round:hover { transform: scale(1.06); }
 .round:active { transform: scale(0.98); }

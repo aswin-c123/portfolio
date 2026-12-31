@@ -1,6 +1,8 @@
 import { ALL, CASES, HIGHLIGHTS, JOBS, MORE, PROFILE, SKILLS } from './data';
-import { HireReadyDiagram, SupportDiagram } from './diagrams';
+import { HireReadyDiagram, IssuePilotDiagram, SupportDiagram } from './diagrams';
 import { Motion } from './motion';
+
+const DIAGRAMS = { issuepilot: IssuePilotDiagram, hireready: HireReadyDiagram, support: SupportDiagram };
 
 const Dots = () => <i className="dots" aria-hidden="true" />;
 
@@ -65,10 +67,12 @@ export function Site() {
         {/* 2 · the burst: squares converge into one, which grows until the page turns white */}
         <div className="burst field" id="burst" aria-hidden="true"><div className="burst__stage"><canvas /></div></div>
 
-        {/* 3 · two cases */}
-        {CASES.map((c, i) => (
+        {/* 3 · three cases */}
+        {CASES.map((c, i) => {
+          const Diagram = DIAGRAMS[c.diagram];
+          return (
           <section className="case container" id={i === 0 ? 'work' : undefined} aria-labelledby={c.id} key={c.id}>
-            {i === 0 && <h2>Two systems I’m proud of</h2>}
+            {i === 0 && <h2>Three systems I’m proud of</h2>}
             <ul className="tags">{c.tags.map((t) => <li key={t}>{t}</li>)}</ul>
             <div className="case__stage">
               <div className="case__about">
@@ -82,17 +86,21 @@ export function Site() {
               <div className="case__visual">
                 <div className="orbit" aria-hidden="true" />
                 <figure className={i % 2 ? 'card card--alt' : 'card'}>
-                  {c.diagram === 'hireready' ? <HireReadyDiagram label={c.diagramLabel} /> : <SupportDiagram label={c.diagramLabel} />}
+                  <Diagram label={c.diagramLabel} />
                   <figcaption>{c.caption}</figcaption>
                 </figure>
               </div>
             </div>
             <div className="case__title">
               <h3 id={c.id} className="split">{c.title}</h3>
-              <a className="round" href={c.repo}>View code</a>
+              <div className="case__links">
+                {c.live && <a className="round" href={c.live}>Live demo</a>}
+                <a className="round" href={c.repo}>View code</a>
+              </div>
             </div>
           </section>
-        ))}
+          );
+        })}
 
         <Marquee items={['RAG pipelines', 'AI agents', 'Evals', 'LLM ops', 'Go', 'FastAPI']} />
 

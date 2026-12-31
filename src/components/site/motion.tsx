@@ -258,7 +258,7 @@ export function Motion() {
         gsap.from(c.querySelectorAll('.tags li'), { y: 20, opacity: 0, stagger: 0.06, duration: 0.6, ease: 'expo.out', scrollTrigger: { trigger: c, start: 'top 75%', once: true } });
         const title = c.querySelector('.case__title');
         gsap.from(split(c.querySelector<HTMLElement>('h3')), { yPercent: 100, opacity: 0, stagger: 0.035, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: title, start: 'top 92%', once: true } });
-        gsap.from(c.querySelector('.round'), { scale: 0, rotate: -90, duration: 0.9, ease: 'back.out(1.6)', scrollTrigger: { trigger: title, start: 'top 92%', once: true } });
+        gsap.fromTo(c.querySelectorAll('.round'), { scale: 0, rotate: -90 }, { scale: 1, rotate: 0, stagger: 0.08, duration: 0.9, ease: 'back.out(1.6)', scrollTrigger: { trigger: title, start: 'top 92%', once: true } });
 
         // the card tilts toward the pointer
         const visual = c.querySelector<HTMLElement>('.case__visual');
